@@ -321,7 +321,6 @@
 
         .project-card-image {
             width: 100%;
-            height: 220px;
             background: linear-gradient(135deg, var(--hero-bg) 0%, var(--header-bg) 100%);
             display: flex;
             align-items: center;
@@ -383,6 +382,96 @@
             font-size: 0.85rem;
             color: var(--text-light);
         }
+
+      .video-wrapper{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #000;
+}
+
+.video-thumbnail,
+.project-video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dark overlay */
+.video-wrapper::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.35);
+    transition: .4s;
+    pointer-events: none;
+}
+
+.video-wrapper:hover::after{
+    background: rgba(0,0,0,.20);
+}
+
+.video-wrapper:hover .video-thumbnail{
+    transform: scale(1.06);
+}
+
+.project-video{
+
+    display:none;
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index: 10;
+}
+
+.play-button{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:85px;
+
+    height:85px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(8px);
+
+    border:3px solid rgba(255,255,255,.85);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#fff;
+
+    font-size:34px;
+
+    transition:.35s;
+
+    z-index:5;
+
+}
+
+.video-wrapper:hover .play-button{
+
+    transform:translate(-50%,-50%) scale(1.15);
+
+    background:#2563eb;
+
+}
 
         /* ============================================
            FOOTER SECTION
@@ -648,6 +737,28 @@
                 font-size: 1.8rem;
             }
         }
+
+        @keyframes pulse{
+
+    0%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+    50%{
+        transform:translate(-50%,-50%) scale(1.08);
+    }
+
+    100%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+}
+
+.play-button{
+
+    animation:pulse 2s infinite;
+
+}
     </style>
 <base target="_blank">
 </head>
@@ -734,115 +845,230 @@
         <div class="projects-grid">
 
             <!-- Project Card 1 -->
-            <div class="project-card">
-                <div class="project-card-image">
-                    <i class="fas fa-shopping-cart"></i>
-                </div>
-                <div class="project-card-content">
-                    <h3>E-Commerce Platform</h3>
-                    <p class="problem">
-                        Built a full-featured online store to help small businesses sell products 
-                        digitally with secure payments, inventory management, and real-time order tracking.
-                    </p>
-                    <div class="project-process">
-                        <div class="process-step">
-                            <i class="fas fa-pencil-ruler"></i>
-                            <div>
-                                <strong>Design</strong>
-                                <span>Created wireframes and high-fidelity prototypes in Figma with user-centric UX flows.</span>
-                            </div>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-code"></i>
-                            <div>
-                                <strong>Coding</strong>
-                                <span>Developed with React, Node.js, and PostgreSQL. Implemented JWT auth and Stripe payments.</span>
-                            </div>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-rocket"></i>
-                            <div>
-                                <strong>Delivery</strong>
-                                <span>Deployed on AWS with CI/CD pipeline, achieving 99.9% uptime and sub-2s load times.</span>
-                            </div>
-                        </div>
-                    </div>
+           <div class="project-card">
+
+    <div class="project-card-image">
+
+        <div class="video-wrapper">
+
+    <!-- Thumbnail -->
+    <img
+        src="./images/blog-thumbnail.jpg"
+        alt="Blog Project"
+        class="video-thumbnail"
+    >
+
+    <!-- Play Button -->
+    <div class="play-button">
+
+        <i class="fas fa-play"></i>
+
+    </div>
+
+    <!-- Hidden Video -->
+    <video class="project-video" controls width="100%">
+
+        <source src="./videos/blog.mp4.mov" type="video/mp4">
+
+    </video>
+
+</div>
+
+    </div>
+
+    <div class="project-card-content">
+
+        <h3>Responsive Blog Website</h3>
+
+        <p class="problem">
+            A modern responsive blog website designed and developed using HTML5,
+            Tailwind CSS, and JavaScript, featuring responsive layouts, interactive
+            navigation, and an engaging user experience across desktop and mobile devices.
+        </p>
+
+        <div class="project-process">
+
+            <div class="process-step">
+                <i class="fas fa-code"></i>
+                <div>
+                    <strong>Frontend Development</strong>
+                    <span>Built with semantic HTML5, Tailwind CSS, and JavaScript.</span>
                 </div>
             </div>
 
-            <!-- Project Card 2 -->
-            <div class="project-card">
-                <div class="project-card-image">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="project-card-content">
-                    <h3>Task Management App</h3>
-                    <p class="problem">
-                        Designed a collaborative task management tool for remote teams to organize 
-                        workflows, track progress, and boost productivity across distributed environments.
-                    </p>
-                    <div class="project-process">
-                        <div class="process-step">
-                            <i class="fas fa-pencil-ruler"></i>
-                            <div>
-                                <strong>Design</strong>
-                                <span>Conducted user research and designed an intuitive Kanban interface with drag-and-drop.</span>
-                            </div>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-code"></i>
-                            <div>
-                                <strong>Coding</strong>
-                                <span>Built with Next.js, TypeScript, and Prisma. Integrated real-time updates via WebSockets.</span>
-                            </div>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-rocket"></i>
-                            <div>
-                                <strong>Delivery</strong>
-                                <span>Launched with Docker containers on Vercel, serving 500+ active daily users.</span>
-                            </div>
-                        </div>
-                    </div>
+            <div class="process-step">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                    <strong>Responsive Design</strong>
+                    <span>Optimized for desktop, tablet, and mobile devices.</span>
                 </div>
             </div>
+
+            <div class="process-step">
+                <i class="fas fa-laptop-code"></i>
+                <div>
+                    <strong>User Experience</strong>
+                    <span>Designed with modern layouts, interactive components, and intuitive navigation.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+           </div>
+
+            <!-- Project Card 2 -->
+           <div class="project-card">
+
+    <div class="project-card-image">
+
+        <div class="video-wrapper">
+
+    <!-- Thumbnail -->
+    <img
+        src="./images/ebook-thumbnail.png"
+        alt="AI Ebook Project"
+        class="video-thumbnail"
+    >
+
+    <!-- Play Button -->
+    <div class="play-button">
+
+        <i class="fas fa-play"></i>
+
+    </div>
+
+    <!-- Hidden Video -->
+    <video class="project-video" controls>
+
+        <source src="./videos/ebook.mp4.mov" type="video/mp4">
+
+    </video>
+
+</div>
+
+    </div>
+
+    <div class="project-card-content">
+
+        <h3>AI-Powered Ebook Publishing System</h3>
+
+        <p class="problem">
+            An AI-powered ebook publishing project demonstrating prompt engineering,
+            AI-assisted content creation, professional formatting, digital publishing,
+            and marketing of a complete ebook.
+        </p>
+
+        <div class="project-process">
+
+            <div class="process-step">
+                <i class="fas fa-robot"></i>
+                <div>
+                    <strong>AI Development</strong>
+                    <span>Used AI tools to generate ideas, write content, and refine the manuscript.</span>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Publishing</strong>
+                    <span>Formatted the ebook and prepared it for digital publishing.</span>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <i class="fas fa-bullhorn"></i>
+                <div>
+                    <strong>Marketing</strong>
+                    <span>Created promotional materials and AI-assisted marketing campaigns.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
             <!-- Project Card 3 -->
             <div class="project-card">
-                <div class="project-card-image">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <div class="project-card-content">
-                    <h3>Analytics Dashboard</h3>
-                    <p class="problem">
-                        Created a data visualization dashboard for businesses to monitor KPIs, 
-                        track sales metrics, and generate actionable insights from complex datasets.
-                    </p>
-                    <div class="project-process">
-                        <div class="process-step">
-                            <i class="fas fa-pencil-ruler"></i>
-                            <div>
-                                <strong>Design</strong>
-                                <span>Designed responsive dashboards with customizable widgets and dark/light mode support.</span>
-                            </div>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-code"></i>
-                            <div>
-                                <strong>Coding</strong>
-                                <span>Used Vue.js, D3.js for charts, and Python/FastAPI for data processing pipelines.</span>
-                            </div>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-rocket"></i>
-                            <div>
-                                <strong>Delivery</strong>
-                                <span>Deployed with Kubernetes on GCP, handling 10K+ concurrent data streams.</span>
-                            </div>
-                        </div>
-                    </div>
+
+    <div class="project-card-image">
+
+        <div class="project-card-image">
+
+        <div class="video-wrapper">
+
+    <!-- Thumbnail -->
+    <img
+        src="./images/sentiment-thumbnail.png"
+        alt="Sentiment Analyis Project"
+        class="video-thumbnail"
+    >
+
+    <!-- Play Button -->
+    <div class="play-button">
+
+        <i class="fas fa-play"></i>
+
+    </div>
+
+    <!-- Hidden Video -->
+    <video class="project-video" controls>
+
+        <source src="./videos/sentiment.mp4.mov">
+
+    </video>
+
+</div>
+
+    </div>
+
+    </div>
+
+    <div class="project-card-content">
+
+        <h3>AI-Powered Sentiment Analysis – Mega Chicken Lagos</h3>
+
+        <p class="problem">
+            A business intelligence project that uses Artificial Intelligence to
+            analyze customer feedback, classify sentiments, visualize insights,
+            and generate strategic recommendations for Mega Chicken Ajah, Lagos.
+        </p>
+
+        <div class="project-process">
+
+            <div class="process-step">
+                <i class="fas fa-comments"></i>
+                <div>
+                    <strong>Data Collection</strong>
+                    <span>Collected and organized customer reviews from multiple social media platforms into a structured dataset.</span>
                 </div>
             </div>
+
+            <div class="process-step">
+                <i class="fas fa-brain"></i>
+                <div>
+                    <strong>AI Sentiment Analysis</strong>
+                    <span>Applied AI to classify customer feedback into positive, neutral, and negative sentiments.</span>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <i class="fas fa-chart-line"></i>
+                <div>
+                    <strong>Business Intelligence</strong>
+                    <span>Produced dashboards, visualizations, and strategic recommendations to support business decision-making.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
         </div>
     </section>
@@ -912,6 +1138,7 @@
          Mobile menu toggle functionality
          ============================================ -->
     <script>
+        console.log("script.js loaded");
         function toggleMenu() {
             const navbar = document.getElementById('navbar');
             navbar.classList.toggle('active');
@@ -923,7 +1150,89 @@
                 document.getElementById('navbar').classList.remove('active');
             });
         });
+
+       let currentVideo = null;
+
+
+// Clicking on video wrapper to play project video
+document.querySelectorAll(".video-wrapper").forEach(wrapper => {
+
+    const thumbnail = wrapper.querySelector(".video-thumbnail");
+    const playButton = wrapper.querySelector(".play-button");
+    const video = wrapper.querySelector(".project-video");
+
+    function showThumbnail() {
+        video.pause();
+        video.currentTime = 0;
+
+        video.style.display = "none";
+
+        thumbnail.style.display = "block";
+        playButton.style.display = "flex";
+
+        thumbnail.style.opacity = "1";
+        playButton.style.opacity = "1";
+    }
+
+    wrapper.addEventListener("click", function () {
+
+        // Ignore clicks if this video's already playing
+        if (video.style.display === "block") return;
+
+        // Stop any other playing video
+        if (currentVideo && currentVideo !== video) {
+
+            const currentWrapper = currentVideo.closest(".video-wrapper");
+
+            currentWrapper.querySelector(".project-video").pause();
+            currentWrapper.querySelector(".project-video").currentTime = 0;
+            currentWrapper.querySelector(".project-video").style.display = "none";
+
+            currentWrapper.querySelector(".video-thumbnail").style.display = "block";
+            currentWrapper.querySelector(".play-button").style.display = "flex";
+
+            currentWrapper.querySelector(".video-thumbnail").style.opacity = "1";
+            currentWrapper.querySelector(".play-button").style.opacity = "1";
+        }
+
+        currentVideo = video;
+
+        thumbnail.style.opacity = "0";
+        playButton.style.opacity = "0";
+
+        setTimeout(() => {
+
+            thumbnail.style.display = "none";
+            playButton.style.display = "none";
+
+            video.style.display = "block";
+            video.style.opacity = "0";
+            video.style.transition = "opacity .5s ease";
+
+            video.play();
+
+            requestAnimationFrame(() => {
+                video.style.opacity = "1";
+            });
+
+        }, 300);
+
+    });
+
+    // Restore thumbnail when the video ends
+    video.addEventListener("ended", function () {
+
+        showThumbnail();
+
+        currentVideo = null;
+
+    });
+
+});
     </script>
 
 </body>
 </html>
+
+
+ 
